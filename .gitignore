@@ -1,0 +1,38 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build output
+/.next/
+/out/
+/build
+
+# Testing & coverage
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+
+# Debug & OS files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel
+
+# Strict blinding protection — never commit secrets, raw panels, or experiment data
+secret_key*.json
+*DO_NOT_OPEN*
+/panels/
+/tmp-test-data/
+/exports/
+*.csv
+!data/README.md
