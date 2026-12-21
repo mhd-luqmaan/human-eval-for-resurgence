@@ -34,7 +34,7 @@ export async function PATCH(
   const supabase = getSupabaseAdmin();
   const { data: profile, error: profErr } = await supabase
     .from("evaluator_profiles")
-    .select("id, user_pk, rater_id, is_submitted, users!inner(id, user_id, full_name, role)")
+    .select("id, user_pk, rater_id, is_submitted, users!evaluator_profiles_user_pk_fkey!inner(id, user_id, full_name, role)")
     .eq("id", id)
     .maybeSingle();
 
@@ -156,7 +156,7 @@ export async function DELETE(
   const supabase = getSupabaseAdmin();
   const { data: profile } = await supabase
     .from("evaluator_profiles")
-    .select("id, user_pk, users!inner(user_id, full_name, role)")
+    .select("id, user_pk, users!evaluator_profiles_user_pk_fkey!inner(user_id, full_name, role)")
     .eq("id", id)
     .maybeSingle();
 

@@ -35,7 +35,7 @@ export async function getAdminEvaluatorSummaries(): Promise<AdminEvaluatorSummar
     supabase
       .from("evaluator_profiles")
       .select(
-        "id, user_pk, rater_id, is_submitted, submitted_at, reopened_at, last_activity_at, created_at, users!inner(id, full_name, user_id, is_active, last_login_at)"
+        "id, user_pk, rater_id, is_submitted, submitted_at, reopened_at, last_activity_at, created_at, users!evaluator_profiles_user_pk_fkey!inner(id, full_name, user_id, is_active, last_login_at)"
       )
       .order("created_at", { ascending: false }),
     supabase

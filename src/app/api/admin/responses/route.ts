@@ -18,7 +18,7 @@ export async function GET(req: Request) {
     let query = supabase
       .from("evaluation_responses")
       .select(
-        "id, evaluator_id, item_id, a_vg_style_0_3, b_vg_style_0_3, c_vg_style_0_3, d_vg_style_0_3, a_subject_0_3, b_subject_0_3, c_subject_0_3, d_subject_0_3, a_artifacts_0_3, b_artifacts_0_3, c_artifacts_0_3, d_artifacts_0_3, most_vg_panel, notes, is_complete, deleted_at, updated_at, evaluator_profiles!inner(id, rater_id, users!inner(full_name, user_id))"
+        "id, evaluator_id, item_id, a_vg_style_0_3, b_vg_style_0_3, c_vg_style_0_3, d_vg_style_0_3, a_subject_0_3, b_subject_0_3, c_subject_0_3, d_subject_0_3, a_artifacts_0_3, b_artifacts_0_3, c_artifacts_0_3, d_artifacts_0_3, most_vg_panel, notes, is_complete, deleted_at, updated_at, evaluator_profiles!inner(id, rater_id, users!evaluator_profiles_user_pk_fkey!inner(full_name, user_id))"
       )
       .order("updated_at", { ascending: false })
       .limit(500);
@@ -32,7 +32,7 @@ export async function GET(req: Request) {
       query,
       supabase
         .from("evaluator_profiles")
-        .select("id, rater_id, users!inner(full_name, user_id)")
+        .select("id, rater_id, users!evaluator_profiles_user_pk_fkey!inner(full_name, user_id)")
         .order("created_at", { ascending: false }),
       supabase.from("evaluation_items").select("sort_order, item_id").order("sort_order", { ascending: true }),
     ]);
