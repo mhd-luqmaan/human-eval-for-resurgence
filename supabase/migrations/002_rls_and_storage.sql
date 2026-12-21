@@ -62,6 +62,7 @@ ON CONFLICT (id) DO UPDATE SET
 DROP POLICY IF EXISTS "deny_public_eval_panels" ON storage.objects;
 CREATE POLICY "deny_public_eval_panels"
   ON storage.objects
+  AS RESTRICTIVE
   FOR ALL
   TO anon, authenticated
   USING (bucket_id <> 'eval-panels')

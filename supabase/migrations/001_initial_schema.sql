@@ -196,6 +196,7 @@ CREATE INDEX IF NOT EXISTS idx_login_attempts_bucket_time
 CREATE OR REPLACE FUNCTION public.set_updated_at()
 RETURNS TRIGGER
 LANGUAGE plpgsql
+SET search_path = ''
 AS $$
 BEGIN
   NEW.updated_at = now();
